@@ -1,0 +1,18 @@
+academic-system/
+├── index.html
+├── css/
+│   ├── main.css
+│   ├── protection.css
+│   └── print.css
+├── js/
+│   ├── main.js
+│   ├── protection.js
+│   ├── database.js
+│   ├── graduation.js
+│   ├── rescue-plan.js
+│   ├── analysis.js
+│   ├── sorting.js
+│   └── settings.js
+└── assets/
+    ├── logos/
+    └── signatures/

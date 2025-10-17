@@ -1,0 +1,163 @@
+/* أنماط الطباعة المحسنة */
+@media print {
+    @page {
+        margin: 10mm;
+        margin-top: 0; /* إزالة الهامش العلوي لمنع التداخل مع المحتوى */
+        @top-left {
+            content: none; /* إزالة عنوان الصفحة */
+        }
+        @top-right {
+            content: none; /* إزالة التاريخ/الساعة */
+        }
+        @top-center {
+            content: none; /* إزالة أي محتوى في المنتصف العلوي */
+        }
+        @bottom-center {
+            content: "صفحة " counter(page) " من " counter(pages);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 12px;
+            color: #34495e;
+        }
+    }
+    .no-print, .tabs, button, .search-box, .button-container, .social-icons, .datetime-section,
+    .scroll-buttons, .student-selection-section, .institute-info, #userWelcome, .title-container, .logo-section {
+        display: none !important;
+    }
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+        font-size: 14px;
+        color: #000;
+        line-height: 1.4;
+    }
+    .container {
+        box-shadow: none;
+        padding: 10mm;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+    .header {
+        border-bottom: none;
+        margin-bottom: 5px;
+        padding-bottom: 0;
+    }
+    .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+        padding-bottom: 5px;
+        border-bottom: 3px solid #2c5fa1;
+    }
+    .print-header .logo {
+        max-height: 70px;
+        max-width: 120px;
+        object-fit: contain;
+    }
+    .print-title {
+        text-align: center;
+        flex-grow: 1;
+    }
+    .print-title .institute-name {
+        font-size: 20px;
+        color: #2c5fa1;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    .print-title .plan-title {
+        font-size: 18px;
+        color: #34495e;
+        margin-bottom: 5px;
+    }
+    .print-title .ministerial-decree {
+        font-size: 16px;
+        color: #34495e;
+        margin-bottom: 5px;
+    }
+    .plan-subtitle {
+        text-align: center;
+        font-size: 16px;
+        color: #34495e;
+        font-weight: bold;
+        margin: 5px 0;
+        padding: 5px 0;
+        border-top: 3px solid #2c5fa1;
+        border-bottom: 3px solid #2c5fa1;
+    }
+    .rescue-plan-table, .term-summary-table {
+        page-break-inside: auto;
+        page-break-after: auto;
+        break-inside: auto;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        orphans: 3;
+        widows: 3;
+    }
+    .rescue-plan-table tr, .term-summary-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    .signature-line {
+        min-height: 80px;
+        border-top: 2px solid #333;
+    }
+    table {
+        font-size: 12px;
+        border: 2px solid #34495e;
+    }
+    th, td {
+        padding: 6px 4px;
+        border: 1px solid #95a5a6;
+    }
+    th {
+        background: #34495e !important;
+        color: white !important;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .student-highlight {
+        background: #e8f6f3 !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .student-warning {
+        background: #fdebd0 !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .course-type-mandatory {
+        background: #ffeaa7 !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .course-type-elective {
+        background: #d5edda !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .sorting-passed-row {
+        background: #d4edda !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .sorting-failed-row {
+        background: #f8d7da !important;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .result-cell {
+        background: #e8f4fc !important;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+    .calculated-cell {
+        background: #d5edda !important;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+    }
+}

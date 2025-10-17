@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الإرشاد الأكاديمي</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <link rel="stylesheet" href="css/styles-enhanced.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Security Script -->
+    <script src="js/security-enhanced.js"></script>
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-title">نظام الإرشاد الأكاديمي</div>
+        <div class="institute-name">المعهد العالي للعلوم الإدارية بالقطامية</div>
+        <div style="margin: 20px 0; color: #7f8c8d;">يرجى تسجيل الدخول للوصول إلى النظام</div>
+        
+        <input type="text" id="username" class="login-input" placeholder="اسم المستخدم" value="admin" autocomplete="username">
+        <input type="password" id="password" class="login-input" placeholder="كلمة المرور" value="" autocomplete="current-password">
+        <button class="login-btn" onclick="login()">تسجيل الدخول</button>
+        
+        <div class="copyright-bar">
+            <div class="social-icons" style="margin: 3px 0; justify-content: center;">
+                <a href="#" class="social-icon whatsapp" id="whatsappLink">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="social-icon facebook" id="facebookLink">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon linkedin" id="linkedinLink">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="social-icon instagram" id="instagramLink">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            جميع الحقوق محفوظة &copy; 2025 - محمد المتولى سليم
+        </div>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="mainScreen" class="container" style="display: none;">
+        <!-- أزرار التمرير -->
+        <div class="scroll-buttons">
+            <button class="scroll-btn" onclick="scrollToTop()" title="انتقل إلى أعلى الصفحة">
+                <i class="fas fa-arrow-up"></i>
+            </button>
+            <button class="scroll-btn" onclick="scrollToBottom()" title="انتقل إلى أسفل الصفحة">
+                <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+
+        <div class="header">
+            <div class="logo-section">
+                <img id="ministryLogo" class="logo" src="" alt="شعار الوزارة" style="display: none;">
+                <div>
+                    <div class="institute-name" id="instituteNameHeader">المعهد العالي للعلوم الإدارية بالقطامية</div>
+                    <div class="plan-title">نظام الإرشاد الأكاديمي وخطة الإنقاذ الدراسية</div>
+                </div>
+                <img id="instituteLogo" class="logo" src="" alt="شعار المعهد" style="display: none;">
+            </div>
+
+            <!-- التاريخ والوقت ودرجة الحرارة -->
+            <div class="datetime-section">
+                <div class="datetime-item">
+                    <i class="fas fa-calendar"></i>
+                    <span id="gregorianDate">جاري التحميل...</span>
+                </div>
+                <div class="datetime-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="liveClock">جاري التحميل...</span>
+                </div>
+                <div class="datetime-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span id="temperature">جاري التحميل...</span>
+                </div>
+            </div>
+
+            <!-- أيقونات التواصل الاجتماعي -->
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp" id="whatsappLinkMain">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="social-icon facebook" id="facebookLinkMain">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon linkedin" id="linkedinLinkMain">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="social-icon instagram" id="instagramLinkMain">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon twitter" id="twitterLinkMain">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+
+            <div style="margin-top: 10px;">
+                <span id="userWelcome" class="no-print">مرحباً، مدير النظام</span>
+                <button onclick="logout()" style="margin-left: 15px; background: #e74c3c;">تسجيل الخروج</button>
+            </div>
+        </div>
+
+        <!-- التنقل بين الأقسام -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('students')">قاعدة بيانات الطلاب</div>
+            <div class="tab" onclick="showTab('courses')">قاعدة بيانات المقررات</div>
+            <div class="tab" onclick="showTab('analysis')">تحليل سجل الطلاب</div>
+            <div class="tab" onclick="showTab('sorting')">فرز المواد الناجحة والراسبة</div>
+            <div class="tab" onclick="showTab('rescue')">خطة الإنقاذ الدراسية</div>
+            <div class="tab" onclick="showTab('graduation')">شروط التخرج</div>
+            <div class="tab" onclick="showTab('settings')">الإعدادات</div>
+        </div>
+
+        <!-- قسم قاعدة بيانات الطلاب -->
+        <div id="students" class="tab-content active">
+            <div class="import-section">
+                <h3>استيراد بيانات الطلاب من Excel</h3>
+                <div class="file-input">
+                    <input type="file" id="studentsFile" accept=".xlsx, .xls">
+                    <button onclick="importStudentsFromFile()">استيراد من ملف Excel</button>
+                    <button class="clear-db-btn" onclick="clearDatabase()">مسح قاعدة البيانات</button>
+                </div>
+                <textarea id="studentsData" placeholder="أو الصق بيانات الطلاب من Excel هنا (نسخ مباشر من الجدول)">
+م	كود الطالب	اسم الطالب	المستوى الأكاديمي	عدد الساعات المنجزة	عدد الساعات المتبقية	المعدل التراكمي	البرنامج الدراسي
+1	2250385	احمد وحيد صلاح احمد السيد	2	30	102	2.2	إدارة الأعمال</textarea>
+                <button onclick="importStudents()">استيراد بيانات الطلاب</button>
+            </div>
+
+            <div class="search-box">
+                <h4>بحث في قاعدة بيانات الطلاب</h4>
+                <input type="text" id="studentSearch" class="search-input" placeholder="ابحث برقم الطالب أو الاسم..." onkeyup="searchStudents()">
+                <button onclick="clearStudentSearch()">مسح البحث</button>
+            </div>
+
+            <div class="student-list" id="studentsList">
+                <!-- سيتم عرض قائمة الطلاب هنا -->
+            </div>
+        </div>
+
+        <!-- قسم قاعدة بيانات المقررات -->
+        <div id="courses" class="tab-content">
+            <div class="import-section">
+                <h3>قاعدة بيانات المقررات</h3>
+                <div class="program-filter">
+                    <label>اختر البرنامج:</label>
+                    <select id="programFilter" onchange="updateCoursesList()">
+                        <option value="all">جميع البرامج</option>
+                        <option value="إدارة الأعمال">إدارة الأعمال</option>
+                        <option value="نظم معلومات الأعمال">نظم معلومات الأعمال</option>
+                    </select>
+                </div>
+                <button onclick="loadAllCourses()">تحميل جميع المقررات من اللائحة</button>
+            </div>
+
+            <div id="coursesList">
+                <!-- سيتم عرض قائمة المقررات هنا -->
+            </div>
+        </div>
+
+        <!-- قسم تحليل سجل الطلاب -->
+        <div id="analysis" class="tab-content">
+            <div class="import-section">
+                <h3>تحليل سجل الطلاب - تقرير شامل</h3>
+                <p>هذا القسم يعرض تحليلات شاملة لأداء الطلاب بناءً على بياناتهم الأكاديمية.</p>
+                <button onclick="generateAnalysisReport()">توليد تقرير التحليل</button>
+                 <button class="clear-db-btn" onclick="clearCurrentAnalysis()">مسح السجل الحالي</button>
+                <button onclick="printAnalysisChartsAndTables()">طباعة التقارير الشاملة</button>
+            </div>
+
+            <div id="analysisCharts" style="display: none;">
+                <!-- الرسومات البيانية ستظهر هنا -->
+            </div>
+
+            <div id="analysisTables" style="display: none;">
+                <!-- جداول التحليل ستظهر هنا -->
+            </div>
+           
+            <div id="analysisResults">
+                <!-- سيتم عرض نتائج التحليل هنا -->
+            </div>
+        </div>
+
+        <!-- قسم فرز المواد الناجحة والراسبة -->
+        <div id="sorting" class="tab-content">
+            <div class="import-section">
+                <h3>فرز المواد الناجحة والراسبة</h3>
+                <p>تحليل تلقائي لسجلات الطلاب - شعبة إدارة الأعمال</p>
+                <div class="button-container">
+                    <button onclick="printSortingResults()">طباعة مواد النجاح والرسوب</button>
+                    <button onclick="showAllImprovementCourses()" class="auto-fill-btn" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52);">
+                            <i class="fas fa-chart-line"></i> عرض جميع المقررات المرشحة للتحسين
+                        </button>
+                    <button class="auto-fill-btn" onclick="transferToRescuePlan()">نقل إلى خطة الإنقاذ وتعبئة تلقائية</button>
+                </div>
+            </div>
+                          
+            <div class="sorting-upload-area" id="sortingUploadArea">
+                <h3>رفع ملف السجل الأكاديمي (HTML)</h3>
+                <p>اسحب الملف هنا أو انقر للاختيار</p>
+                <input type="file" id="sortingFileInput" accept=".html" style="display: none;">
+                <button class="sorting-btn" onclick="document.getElementById('sortingFileInput').click()">
+                    اختر ملف السجل
+                </button>
+            </div>
+            
+            <div class="sorting-loading" id="sortingLoading">
+                <p>جاري تحليل السجل الأكاديمي...</p>
+            </div>
+            
+            <div class="sorting-error" id="sortingError"></div>
+            
+            <div class="sorting-results-section" id="sortingResultsSection">
+                <!-- سيتم ملء النتائج هنا -->
+            </div>
+        </div>
+
+        <!-- قسم خطة الإنقاذ -->
+        <div id="rescue" class="tab-content">
+            <div class="search-box student-selection-section">
+                <h4>بحث سريع عن الطالب</h4>
+                <input type="text" id="quickStudentSearch" class="search-input" placeholder="ابحث برقم الطالب..." onkeyup="quickSearchStudent()">
+                <button onclick="clearQuickSearch()">مسح البحث</button>
+            </div>
+
+            <div class="section student-selection-section">
+                <h3>اختيار الطالب</h3>
+                <select id="studentSelect" onchange="loadStudentData()">
+                    <option value="">اختر الطالب</option>
+                </select>
+            </div>
+
+            
+                    
+
+            
+            <!-- نموذج خطة الإنقاذ -->
+            <div id="rescuePlanForm" style="display: none;">
+                <!-- سيتم عرض نموذج خطة الإنقاذ هنا -->
+            </div>
+        </div>
+        
+        <!-- قسم شروط التخرج -->
+        <div id="graduation" class="tab-content">
+            <div class="import-section">
+                <h3>الطلاب الذين لم يحققوا شروط التخرج</h3>
+                <p>هذا القسم يعرض الطلاب في المستوى الرابع الذين لم يحققوا شروط التخرج حسب البرنامج الدراسي.</p>
+                
+                <div class="program-filter">
+                    <label>اختر البرنامج:</label>
+                    <select id="graduationProgramFilter" onchange="updateGraduationTables()">
+                        <option value="all">جميع البرامج</option>
+                        <option value="إدارة الأعمال">إدارة الأعمال</option>
+                        <option value="نظم معلومات الأعمال">نظم معلومات الأعمال</option>
+                    </select>
+                </div>
+                
+                <button onclick="graduationManager.printGraduationTables()">طباعة قوائم الطلاب</button>
+                 <button onclick="graduationManager.notifyNonEligibleStudents()">إشعار الطلاب غير المؤهلين</button>
+                <button id="printGraduationLettersBtn" onclick="printAllGraduationLetters()">طباعة خطابات التخرج</button>
+            </div>
+
+            <!-- جدول طلاب إدارة الأعمال غير المستوفين للشروط -->
+            <div class="filter-list" id="businessAdminSection">
+                <h4>الطلاب لم يحققوا شروط التخرج - برنامج إدارة الأعمال (المستوى الرابع)</h4>
+                <p class="graduation-warning">شروط التخرج: المعدل التراكمي 2.3 أو أعلى، و 99 ساعة معتمدة أو أكثر</p>
+                <table class="graduation-table">
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>كود الطالب</th>
+                            <th>اسم الطالب</th>
+                            <th>المعدل التراكمي</th>
+                            <th>الساعات المنجزة</th>
+                            <th>الساعات المتبقية</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="businessAdminTable">
+                        <!-- سيتم ملء البيانات هنا -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- جدول طلاب نظم معلومات الأعمال غير المستوفين للشروط -->
+            <div class="filter-list" id="misSection">
+                <h4>الطلاب لم يحققوا شروط التخرج - برنامج نظم معلومات الأعمال (المستوى الرابع)</h4>
+                <p class="graduation-warning">شروط التخرج: المعدل التراكمي 2.3 أو أعلى، و 102 ساعة معتمدة أو أكثر</p>
+                <table class="graduation-table">
+                    <thead>
+                        <tr>
+                            <th>م</th>
+                            <th>كود الطالب</th>
+                            <th>اسم الطالب</th>
+                            <th>المعدل التراكمي</th>
+                            <th>الساعات المنجزة</th>
+                            <th>الساعات المتبقية</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="misTable">
+                        <!-- سيتم ملء البيانات هنا -->
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+
+        
+        
+        <!-- قسم الإعدادات -->
+        <div id="settings" class="tab-content">
+            <div class="settings-section">
+                <h3>إعدادات النظام والمستخدمين</h3>
+                <p>هذا القسم يتيح لك إدارة إعدادات النظام وتعديل أسماء المسؤولين.</p>
+                
+                <!-- حماية قسم الإعدادات -->
+                <div id="settingsAccess" style="display: none;">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h4>إعدادات المستخدمين</h4>
+                            <div style="margin-bottom: 15px;">
+                                <label>اسم المرشد الأكاديمي:</label>
+                                <input type="text" id="advisorName" class="settings-input" value="م.م./ محمد المتولى سليم">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>اسم وكيل الكلية للتعليم:</label>
+                                <input type="text" id="deanName" class="settings-input" value="أ.د/ وسام النجار">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>اسم عميد المعهد:</label>
+                                <input type="text" id="directorName" class="settings-input" value="أ.د/ عمر صقر">
+                            </div>
+                            <button onclick="saveUserSettings()">حفظ التغييرات</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>إعدادات النظام</h4>
+                            <div style="margin-bottom: 15px;">
+                                <label>اسم المعهد:</label>
+                                <input type="text" id="instituteName" class="settings-input" value="المعهد العالي للعلوم الإدارية بالقطامية">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>اسم النظام:</label>
+                                <input type="text" id="systemName" class="settings-input" value="نظام الإرشاد الأكاديمي وخطة الإنقاذ الدراسية">
+                            </div>
+                            <button onclick="saveSystemSettings()">حفظ الإعدادات</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>روابط التواصل الاجتماعي</h4>
+                            <div style="margin-bottom: 15px;">
+                                <label>رابط الواتساب:</label>
+                                <input type="url" id="whatsappUrl" class="settings-input" placeholder="https://wa.me/..." value="https://wa.me/20123456789">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>رابط الفيسبوك:</label>
+                                <input type="url" id="facebookUrl" class="settings-input" placeholder="https://facebook.com/..." value="https://facebook.com/institute">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>رابط لينكد إن:</label>
+                                <input type="url" id="linkedinUrl" class="settings-input" placeholder="https://linkedin.com/..." value="https://linkedin.com/school/institute">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>رابط الإنستجرام:</label>
+                                <input type="url" id="instagramUrl" class="settings-input" placeholder="https://instagram.com/..." value="https://instagram.com/institute">
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <label>رابط تويتر:</label>
+                                <input type="url" id="twitterUrl" class="settings-input" placeholder="https://twitter.com/..." value="https://twitter.com/institute">
+                            </div>
+                            <button onclick="saveSocialLinks()">حفظ الروابط</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>رفع الشعارات</h4>
+                            <div class="settings-upload">
+                                <label>شعار الوزارة:</label>
+                                <input type="file" id="ministryLogoUpload" accept="image/*" onchange="previewLogo(this, 'ministryLogo')">
+                                <img id="ministryLogoPreview" class="settings-preview" style="display: none;">
+                                <button onclick="document.getElementById('ministryLogoUpload').click()">اختر صورة</button>
+                            </div>
+                            <div class="settings-upload">
+                                <label>شعار المعهد:</label>
+                                <input type="file" id="instituteLogoUpload" accept="image/*" onchange="previewLogo(this, 'instituteLogo')">
+                                <img id="instituteLogoPreview" class="settings-preview" style="display: none;">
+                                <button onclick="document.getElementById('instituteLogoUpload').click()">اختر صورة</button>
+                            </div>
+                            <button onclick="saveLogos()">حفظ الشعارات</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>رفع التوقيعات</h4>
+                            <div class="settings-upload">
+                                <label>توقيع المرشد الأكاديمي:</label>
+                                <input type="text" id="advisorSignatureName" class="settings-input" value="م.م./ محمد المتولى سليم" placeholder="اسم المرشد">
+                                <input type="file" id="advisorSignatureUpload" accept="image/*" onchange="previewSignature(this, 'advisorSignature')">
+                                <img id="advisorSignaturePreview" class="settings-preview" style="display: none;">
+                                <button onclick="document.getElementById('advisorSignatureUpload').click()">اختر صورة التوقيع</button>
+                            </div>
+                            <div class="settings-upload">
+                                <label>توقيع وكيل الكلية:</label>
+                                <input type="text" id="deanSignatureName" class="settings-input" value="أ.د/ وسام النجار" placeholder="اسم الوكيل">
+                                <input type="file" id="deanSignatureUpload" accept="image/*" onchange="previewSignature(this, 'deanSignature')">
+                                <img id="deanSignaturePreview" class="settings-preview" style="display: none;">
+                                <button onclick="document.getElementById('deanSignatureUpload').click()">اختر صورة التوقيع</button>
+                            </div>
+                            <div class="settings-upload">
+                                <label>توقيع العميد:</label>
+                                <input type="text" id="directorSignatureName" class="settings-input" value="أ.د/ عمر صقر" placeholder="اسم العميد">
+                                <input type="file" id="directorSignatureUpload" accept="image/*" onchange="previewSignature(this, 'directorSignature')">
+                                <img id="directorSignaturePreview" class="settings-preview" style="display: none;">
+                                <button onclick="document.getElementById('directorSignatureUpload').click()">اختر صورة التوقيع</button>
+                            </div>
+                            <button onclick="saveSignatures()">حفظ التوقيعات</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>نسخ احتياطي واستعادة</h4>
+                            <p>يمكنك عمل نسخة احتياطية من قاعدة البيانات أو استعادة نسخة سابقة.</p>
+                            <button onclick="backupData()" style="margin-bottom: 10px;">إنشاء نسخة احتياطية</button>
+                            <button onclick="restoreData()">استعادة بيانات</button>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h4>قاعدة بيانات الخطط الدراسية</h4>
+                            <p>إدارة الخطط الدراسية المخزنة في النظام.</p>
+                            <button onclick="showSavedPlans()" style="margin-bottom: 10px;">عرض الخطط المخزنة</button>
+                            <button onclick="printAllPlans()">طباعة جميع الخطط الدراسية</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- نموذج الدخول للإعدادات -->
+                <div id="settingsLoginForm">
+                    <h4>الدخول إلى قسم الإعدادات</h4>
+                    <p>هذا القسم محمي بكلمة مرور. يرجى إدخال كلمة مرور المدير للوصول.</p>
+                    <input type="password" id="settingsPassword" class="settings-input" placeholder="كلمة مرور المدير">
+                    <button onclick="accessSettings()">الدخول إلى الإعدادات</button>
+                </div>
+                
+                <!-- قسم الخطط الدراسية المخزنة -->
+                <div id="savedPlansSection" class="saved-plans-section" style="display: none;">
+                    <h4>الخطط الدراسية المخزنة</h4>
+                    <table class="saved-plans-table">
+                        <thead>
+                            <tr>
+                                <th>م</th>
+                                <th>رقم الخطة</th>
+                                <th>كود الطالب</th>
+                                <th>اسم الطالب</th>
+                                <th>تاريخ الحفظ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="savedPlansTable">
+                            <!-- سيتم ملء البيانات هنا -->
+                        </tbody>
+                    </table>
+                    <div class="button-container">
+                        <button onclick="hideSavedPlans()">إغلاق</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة تحذير المتطلبات السابقة -->
+        <div id="prerequisiteModal" class="modal">
+            <div class="modal-content">
+                <h3>تحذير المتطلبات السابقة</h3>
+                <p id="prerequisiteMessage">لا يمكن إضافة هذا المقرر لأنه يحتاج إلى متطلب سابق</p>
+                <button onclick="closePrerequisiteModal()">موافق</button>
+            </div>
+        </div>
+
+        <!-- نافذة تحذير التكرار -->
+        <div id="duplicateModal" class="modal">
+            <div class="modal-content">
+                <h3>تحذير التكرار</h3>
+                <p id="duplicateMessage">تمت إضافة هذا المقرر من قبل في نفس الترم</p>
+                <button onclick="closeDuplicateModal()">موافق</button>
+            </div>
+        </div>
+
+        <!-- نافذة المقررات المتبقية -->
+        <div id="remainingCoursesModal" class="modal">
+            <div class="modal-content" style="max-width: 90%; max-height: 90%;">
+                <div class="modal-header">
+                    <h3 id="remainingCoursesTitle">المقررات المتبقية</h3>
+                    <button class="modal-close" onclick="closeRemainingCoursesModal()">&times;</button>
+                </div>
+                <div class="modal-body" id="remainingCoursesContent">
+                    <!-- سيتم عرض المقررات المتبقية هنا -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شريط حقوق الملكية -->
+    <div class="copyright-bar no-print">
+        <div class="social-icons" style="margin: 3px 0; justify-content: center;">
+            <a href="#" class="social-icon whatsapp" id="whatsappLinkFooter">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="social-icon facebook" id="facebookLinkFooter">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-icon linkedin" id="linkedinLinkFooter">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-icon instagram" id="instagramLinkFooter">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+        جميع الحقوق محفوظة &copy; 2025 - محمد المتولى سليم
+    </div>
+
+    <!-- مكتبة لقراءة ملفات Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- JavaScript Files -->
+    <script src="js/merged-core.js"></script>
+    <script src="js/courses-management.js"></script>
+    <script src="js/rescue-plan-enhanced.js"></script>
+    <script src="js/analysis-enhanced.js"></script>
+    <script src="js/sorting-enhanced.js"></script>
+    <script src="js/settings-enhanced.js"></script>
+
+    <script>
+    // التهيئة النهائية بعد تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeAllComponents().then(() => {
+            console.log('System initialized successfully');
+            
+            // تحميل الإعدادات المخزنة
+            loadSavedLogos();
+            loadSavedSignatures();
+            loadSocialLinks();
+            updateSignatureNames();
+            
+        }).catch(error => {
+            console.error('Initialization failed:', error);
+            alert('حدث خطأ في تهيئة النظام: ' + error.message);
+        });
+    });
+
+    // دالة طباعة جميع خطابات التخرج
+    function printAllGraduationLetters() {
+        if (typeof graduationManager !== 'undefined') {
+            const count = graduationManager.generateGraduationLetters();
+            if (count > 0) {
+                alert(`تم إنشاء ${count} خطاب تخرج للطلاب المؤهلين`);
+            }
+        } else {
+            alert('نظام التخرج غير متاح. يرجى تحديث الصفحة.');
+        }
+    }
+
+    // دالة تحديث جداول التخرج
+    function updateGraduationTables() {
+        if (typeof graduationManager !== 'undefined') {
+            graduationManager.updateGraduationTables();
+        }
+    }
+
+    // دالة توليد تقرير التخرج
+    function generateGraduationReport() {
+        if (typeof graduationManager !== 'undefined') {
+            graduationManager.generateGraduationReport();
+        } else {
+            alert('نظام التخرج غير متاح. يرجى تحديث الصفحة.');
+        }
+    }
+    </script>
+<script>
+// استبدال الدوال القديمة بالدوال المصححة
+window.transferToRescuePlan = transferToRescuePlan;
+
+// دالة مساعدة للتأكد من تحميل جميع الملفات
+function checkAllScriptsLoaded() {
+    const requiredFunctions = [
+        'autoFillFailedCourses',
+        'transferToRescuePlan', 
+        'loadStudentData',
+        'generateRescuePlanForm',
+        'calculateAllTerms'
+    ];
+    
+    const missingFunctions = requiredFunctions.filter(func => typeof window[func] === 'undefined');
+    
+    if (missingFunctions.length > 0) {
+        console.error('الدوال المفقودة:', missingFunctions);
+        return false;
+    }
+    
+    console.log('جميع الدوال محملة بنجاح');
+    return true;
+}
+
+// التحقق بعد تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(() => {
+        checkAllScriptsLoaded();
+    }, 2000);
+});
+</script>
+</body>
+</html>
